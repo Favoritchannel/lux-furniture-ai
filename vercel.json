@@ -1,0 +1,158 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/lead.js": { "maxDuration": 10 },
+    "api/booking.js": { "maxDuration": 10 },
+    "api/telegram-webhook.js": { "maxDuration": 10 },
+    "api/retell-trigger.js": { "maxDuration": 15 },
+    "api/retell-webhook.js": { "maxDuration": 30 },
+    "api/retell-tool/check-area.js": { "maxDuration": 10 },
+    "api/retell-tool/check-availability.js": { "maxDuration": 10 },
+    "api/retell-tool/sms-handoff.js": { "maxDuration": 15 },
+    "api/twilio-status.js": { "maxDuration": 10 },
+    "api/cron-pending-calls.js": { "maxDuration": 60 }
+  },
+  "crons": [
+    { "path": "/api/cron-pending-calls", "schedule": "0 13 * * *" }
+  ],
+  "redirects": [
+    { "source": "/testimonial", "destination": "/#reviews", "permanent": true },
+    { "source": "/testimonial/", "destination": "/#reviews", "permanent": true },
+    { "source": "/services/upholstery-cleaning", "destination": "/services/upholstery-cleaning-kent-oh", "permanent": true },
+    { "source": "/services/auto-interior-detailing", "destination": "/services/auto-interior-cleaning-kent-oh", "permanent": true },
+    { "source": "/services/office-furniture-cleaning", "destination": "/services/commercial-upholstery-cleaning", "permanent": true },
+    { "source": "/services/eco-sanitizing-deodorizing", "destination": "/services/upholstery-cleaning-kent-oh", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://vitals.vercel-insights.com https://www.facebook.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'; upgrade-insecure-requests" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Link", "value": "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\"; title=\"LLM-friendly business summary\", </llms-full.txt>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Full content corpus for AI agents\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/mcp/server-card.json>; rel=\"service-meta\"; type=\"application/json\"; title=\"MCP server card\", </.well-known/agent-skills/index.json>; rel=\"service-desc\"; type=\"application/json\"; title=\"Agent skills index\"" }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai, nosnippet, noarchive" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai, nosnippet, noarchive" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai, nosnippet, noarchive" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/guide/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai, nosnippet, noarchive" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/guide",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai, nosnippet, noarchive" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/scripts/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noai, noimageai, nosnippet, noarchive" }
+      ]
+    },
+    {
+      "source": "/(.*).md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Vary", "value": "Accept" },
+        { "key": "x-markdown-tokens", "value": "agent-optimized" }
+      ]
+    },
+    {
+      "source": "/.well-known/api-catalog",
+      "headers": [
+        { "key": "Content-Type", "value": "application/linkset+json; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/(.*)/",
+      "headers": [
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    {
+      "source": "/services/:slug",
+      "headers": [
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    {
+      "source": "/areas/:slug",
+      "headers": [
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    {
+      "source": "/guides/:slug",
+      "headers": [
+        { "key": "Vary", "value": "Accept" }
+      ]
+    }
+  ]
+}
