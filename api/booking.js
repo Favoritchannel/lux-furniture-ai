@@ -17,10 +17,11 @@ function originAllowed(req) {
   const origin = req.headers.origin || '';
   const host = req.headers['x-forwarded-host'] || req.headers.host || '';
   if (!origin) return { ok: false };
+  const previewSuffix = (process.env.VERCEL_PREVIEW_SUFFIX || '').trim();
   try {
     const u = new URL(origin);
     if (u.host === host) return { ok: true, origin };
-    if (u.host.endsWith('-atsubanov-7840s-projects.vercel.app')) return { ok: true, origin };
+    if (previewSuffix && u.host.endsWith(previewSuffix)) return { ok: true, origin };
   } catch { return { ok: false }; }
   const envList = (process.env.ALLOWED_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (envList.length && envList.includes(origin)) return { ok: true, origin };

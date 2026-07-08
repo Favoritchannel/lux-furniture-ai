@@ -1,0 +1,22 @@
+# Lux Furniture Cleaning: AI Voice Receptionist & Lead-Automation Backend
+
+> Serverless Node.js 20 backend on Vercel that qualifies, books, and routes inbound phone calls and web leads for a furniture-cleaning business using a Retell AI voice agent, a Postgres-backed availability engine, and Telegram/SMS/Meta CAPI fan-out. Author: Artem Tsubanov. No secrets are committed; all config is via environment variables.
+
+## Docs
+
+- [README](README.md): what it does, stack, features, endpoints, run-locally
+- [Architecture](ARCHITECTURE.md): data flow diagram, components, data model, request security
+- [AGENTS](AGENTS.md): machine-readable project summary for AI readers
+- [Environment variables](.env.example): every config key (placeholder values)
+- [License](LICENSE): MIT, (c) 2026 Artem Tsubanov
+
+## Code
+
+- [api/](api/): one serverless function per file; `_`-prefixed files are shared modules
+- [api/retell-tool/](api/retell-tool/): tools the voice agent calls mid-conversation (check-area, check-availability, sms-handoff)
+- [supabase/migrations/](supabase/migrations/): Postgres schema, RLS enabled on every table
+- [vercel.json](vercel.json): routing, function limits, daily cron, security headers
+
+## Live
+
+- https://luxfurniturecleaning.com (Kent, OH)

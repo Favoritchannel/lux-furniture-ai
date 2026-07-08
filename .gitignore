@@ -2,17 +2,39 @@
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
 .secrets/
 
 # === Dependencies / build ===
 node_modules/
 .vercel/
 dist/
+build/
+.next/
+.turbo/
+
+# === Python (helper scripts, if any) ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# === Logs & local databases ===
+*.log
+logs/
+npm-debug.log*
+*.sqlite
+*.sqlite3
+*.db
 
 # === Test artifacts ===
 test-results/
 playwright-report/
 .playwright-mcp/
+coverage/
 
 # === OS / Editor ===
 .DS_Store
@@ -20,3 +42,11 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Binary images excluded from the showcase repo (add your own; SVGs kept)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.avif
+*.gif

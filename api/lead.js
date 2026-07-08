@@ -1,7 +1,7 @@
 // POST /api/lead — accepts form submissions, forwards to Telegram (+ Formspree optional).
 // Env vars required on Vercel:
 //   TELEGRAM_BOT_TOKEN  — bot token from @BotFather
-//   TELEGRAM_CHAT_ID    — chat id (e.g. 445134944)
+//   TELEGRAM_CHAT_ID    — chat id (e.g. 123456789)
 // Optional:
 //   Telegram_API_KEY    - legacy alias for TELEGRAM_BOT_TOKEN
 //   META_PIXEL_ID       - Meta Pixel id
@@ -100,10 +100,13 @@ function originAllowed(req) {
   if (!origin) return { ok: false, reason: 'missing origin' };
 
   // Always allow same-origin OR any Vercel preview of this project.
+  // VERCEL_PREVIEW_SUFFIX is the project-specific preview host suffix,
+  // e.g. "-your-team.vercel.app". Left unset in public code.
+  const previewSuffix = (process.env.VERCEL_PREVIEW_SUFFIX || '').trim();
   try {
     const u = new URL(origin);
     if (u.host === host) return { ok: true, origin };
-    if (u.host.endsWith('-atsubanov-7840s-projects.vercel.app')) return { ok: true, origin };
+    if (previewSuffix && u.host.endsWith(previewSuffix)) return { ok: true, origin };
   } catch { return { ok: false, reason: 'malformed origin' }; }
 
   // Production ALLOWED_ORIGIN allowlist (comma-separated).
